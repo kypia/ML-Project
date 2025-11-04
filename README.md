@@ -1,4 +1,4 @@
-# ML-Project
+# Projet de Machine Learning
 Implémentations de plusieurs méthodes de classification supervisée sur le jeu de données chinese MNIST afin de reconnaître des caractères mandarins manuscrits. Détermination de la méthode la plus appropriée selon différents indicateurs de performance.
 
 ## 💾 Accès aux Données (Chinese MNIST)
