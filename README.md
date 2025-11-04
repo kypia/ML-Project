@@ -6,4 +6,4 @@ Implémentations de plusieurs méthodes de classification supervisée sur le jeu
 Les données brutes ne sont pas stockées dans ce dépôt en raison de leur taille.
 Veuillez les télécharger à partir du lien OneDrive suivant et les placer dans le dossier local `data/raw/`.
 
-**Lien OneDrive :** [Télécharger les données MNIST (61 Mo)](<https://alumniumonsac-my.sharepoint.com/:f:/r/personal/242219_umons_ac_be/Documents/BAB3%20185%20IG/Q1/Data%20Science%20for%20AI/Machine%20Learning/ML_Project/Chinese_Mnist/data?csf=1&web=1&e=pzFC5g>)
+**Lien OneDrive :** [Télécharger les données MNIST (61 Mo)](<https://alumniumonsac-my.sharepoint.com/:u:/r/personal/242219_umons_ac_be/Documents/BAB3%20185%20IG/Q1/Data%20Science%20for%20AI/Machine%20Learning/ML_Project/Chinese_Mnist/data.zip?csf=1&web=1&e=mWbuq8>)
