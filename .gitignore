@@ -215,3 +215,6 @@ data/images/
 models/
 *.h5
 *.pkl
+
+# MacOS
+.DS_Store
