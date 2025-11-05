@@ -4,6 +4,6 @@ Implémentations de plusieurs méthodes de classification supervisée sur le jeu
 ## 💾 Accès aux Données (Chinese MNIST)
 
 Les données brutes ne sont pas stockées dans ce dépôt en raison de leur taille.
-Veuillez les télécharger à partir du lien OneDrive suivant et les placer dans le dossier local `data/raw/`.
+Veuillez les télécharger à partir du lien OneDrive suivant et les placer dans le dossier local `data/images/`.
 
 **Lien OneDrive :** [Télécharger les données MNIST (61 Mo)](<https://alumniumonsac-my.sharepoint.com/:u:/r/personal/242219_umons_ac_be/Documents/data.zip?csf=1&web=1&e=k0D8RT>)
