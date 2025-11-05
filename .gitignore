@@ -135,6 +135,7 @@ celerybeat.pid
 *.sage.py
 
 # Environments
+.conda/
 .env
 .envrc
 .venv
@@ -218,4 +219,4 @@ models/
 
 # MacOS
 .DS_Store
-.DS_Store
+
