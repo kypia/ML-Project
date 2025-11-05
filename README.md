@@ -32,7 +32,7 @@ Veuillez les télécharger à partir du lien OneDrive suivant et les placer dans
 
 1.  **Lien OneDrive :** [Télécharger les données JPG Chinese MNIST (61 Mo)](<https://alumniumonsac-my.sharepoint.com/:u:/r/personal/242219_umons_ac_be/Documents/images.zip?csf=1&web=1&e=WlcJoT>)
 
-2.  **Placez le dossier téléchargé** (assurez-vous qu'il contient tous les fichiers JPG) dans le chemin local **`data/images/`**.
+2.  **Placez le dossier téléchargé** (assurez-vous qu'il contient tous les fichiers JPG) dans le chemin local **`data/`**.
 
 Le code Python du projet attend ces fichiers à cet emplacement pour pouvoir s'exécuter.
 
@@ -40,8 +40,9 @@ Le code Python du projet attend ces fichiers à cet emplacement pour pouvoir s'e
 
 ## 📂 Structure du Projet
 
-* `data/images/`: Images JPG (fichiers locaux, ignorés par Git)
-* `data/chinese_mnist.csv`: Fichier CSV léger (suivi par Git)
+* `data/images/`: Images JPG (fichiers locaux, ignorés par Git).
+* `data/chinese_mnist.csv`: Fichier CSV léger (suivi par Git).
+* `docs`: PDF des consignes.
 * `scripts/`: Scripts Python donnés par le prof + certainement d'autres au fur et à mesure.
 * `notebooks/`: Notebooks Jupyter pour l'analyse exploratoire et les tests rapides.
 * `environment.yml`: Recette de l'environnement Conda.
