@@ -21,7 +21,7 @@ Ce projet utilise un environnement Conda pour garantir la reproductibilité.
     ```
     *Si vous utilisez Spyder*, il doit être lancé depuis cet environnement.
 
-**NB** Utilisez cet environnement pour tout ce qui touche au cours, projets et TP de **DataScience** (Analyse de données, Machine Learning et Signal Processing). Il est là pour ça et cooked aux petits oignons.
+**NB** : Utilisez cet environnement pour tout ce qui touche au cours, projets et TP de **DataScience** (Analyse de données, Machine Learning et Signal Processing). Il est là pour ça et cooked aux petits oignons.
 
 ---
 
