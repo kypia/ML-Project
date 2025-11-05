@@ -205,3 +205,13 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# --- Machine Learning Exclusions ---
+
+# Ignorer les données brutes et volumineuses (les jpg de Chinese MNIST)
+data/images/
+
+# Modèles entraînés (fichiers volumineux générés par l'entraînement)
+models/
+*.h5
+*.pkl
