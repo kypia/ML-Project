@@ -6,11 +6,14 @@ import skimage.io
 import skimage.transform
 import numpy as np
 from PIL import Image
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+from sklearn.svm import SVC
+from sklearn.neural_network import MLPClassifier
 import seaborn as sns # Pour un joli affichage (optionnel)
-
 
 #%% Load dataset
 df= pd.read_csv("./data/chinese_mnist.csv", low_memory = False)
@@ -71,3 +74,65 @@ Une fois que tout sera correct, on repassera aux 15000 images"""
 
 """Si on regarde l'image de sklearn, le modèle qui correspondrait le mieux serait le SVM"""
 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+pca = PCA(n_components=0.95, random_state=42)
+X_train = pca.fit_transform(X_train)
+X_test = pca.transform(X_test)
+
+models = {
+    "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
+    "SVM": SVC(kernel='rbf', C=10, gamma='scale', random_state=42), # C=10 marche souvent mieux pour MNIST
+    "Neurones": MLPClassifier(hidden_layer_sizes=(128,), max_iter=500, random_state=42)
+}
+
+while(True):
+    classificationChoisie = input("Entrer le nom du modèle de classification ! : \n" \
+                                " (Random Forest, SVM, Neurones, caca pour quitter)\n")
+    if classificationChoisie == "Random Forest":
+        clf_rf = models["Random Forest"]
+        clf_rf.fit(X_train, y_train)
+
+        y_rf = clf_rf.predict(X_test)
+
+        score = accuracy_score(y_test, y_rf)
+        print("---------- Résultat modèle de random forest ----------")
+        print(score*100, ' %')
+        
+        # Afficher les détails par chiffre
+        print("\nRapport détaillé :")
+        print(classification_report(y_test, y_rf))
+        """ precision   : quand le modèle prédit le bon caractère uniquement et à chaque fois que le caractère est là
+            recall      : quand le modèle prédit correctement le caractère qu'il voit
+            f1-score    : mélange des deux"""
+
+        # (Optionnel) Matrice de confusion simplifiée
+        print("Matrice de confusion (Lignes=Vrai, Colonnes=Prédit) :")
+        print(confusion_matrix(y_test, y_rf))
+        
+    elif classificationChoisie == "SVM":
+        clf_svm = models["SVM"]
+        clf_svm.fit(X_train, y_train)
+
+        y_svm = clf_svm.predict(X_test)
+
+        score = accuracy_score(y_test, y_svm)
+        print("---------- Résultat modèle SVM ----------")
+        print(score*100, ' %')
+        
+        # Afficher les détails par chiffre
+        print("\nRapport détaillé :")
+        print(classification_report(y_test, y_svm))
+
+        # (Optionnel) Matrice de confusion simplifiée
+        print("Matrice de confusion :")
+        print(confusion_matrix(y_test, y_svm))
+
+    elif classificationChoisie == "Neurones":
+        pass
+
+    elif classificationChoisie == "caca": break
