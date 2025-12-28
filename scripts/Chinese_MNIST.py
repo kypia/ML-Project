@@ -6,6 +6,10 @@ import skimage.io
 import skimage.transform
 import numpy as np
 from PIL import Image
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+import seaborn as sns # Pour un joli affichage (optionnel)
 
 
 #%% Load dataset
@@ -60,4 +64,10 @@ print('Size of the training set:', len(df_train))
     plt.title(df_train['value'].values[i])
     plt.axis('off')
     plt.show()"""
+
+"""Pour l'instant on travaille sur 1500 images. On va prendre 80% pour le train 
+et le restant pour le test pour que les calculs soient plus rapides. 
+Une fois que tout sera correct, on repassera aux 15000 images"""
+
+"""Si on regarde l'image de sklearn, le modèle qui correspondrait le mieux serait le SVM"""
 
