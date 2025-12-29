@@ -13,6 +13,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
 from sklearn.svm import SVC
 from sklearn.neural_network import MLPClassifier
+from sklearn.model_selection import GridSearchCV
 import seaborn as sns # Pour un joli affichage (optionnel)
 
 #%% Load dataset
@@ -39,7 +40,7 @@ df.head()
 
 #%% Extract subset of data
 start = 1
-end = 11
+end = 31
 print('On ne prend que les ', end-start, ' premieres personnes')
 
 # Make training set
@@ -80,14 +81,20 @@ scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
-pca = PCA(n_components=0.95, random_state=42)
-X_train = pca.fit_transform(X_train)
-X_test = pca.transform(X_test)
-
+while (True):
+    acp = input("Activer l'ACP au préalable ? : (y/n)")
+    if acp == 'y':
+        pca = PCA(n_components=0.95, random_state=42)
+        X_train = pca.fit_transform(X_train)
+        X_test = pca.transform(X_test)
+        break
+    elif acp == "n":
+        break
+    
 models = {
     "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
     "SVM": SVC(kernel='rbf', C=10, gamma='scale', random_state=42), # C=10 marche souvent mieux pour MNIST
-    "Neurones": MLPClassifier(hidden_layer_sizes=(128,), max_iter=500, random_state=42)
+    "Neurones": MLPClassifier(hidden_layer_sizes=(256, 128), max_iter=500, random_state=42)
 }
 
 while(True):
@@ -97,42 +104,55 @@ while(True):
         clf_rf = models["Random Forest"]
         clf_rf.fit(X_train, y_train)
 
-        y_rf = clf_rf.predict(X_test)
+        y_pred = clf_rf.predict(X_test)
+        
+    elif classificationChoisie == "SVM":
+        #Plus efficace en effectuant l'ACP !
+        clf_svm = models["SVM"]
+        clf_svm.fit(X_train, y_train)
 
-        score = accuracy_score(y_test, y_rf)
-        print("---------- Résultat modèle de random forest ----------")
+        y_pred = clf_svm.predict(X_test)
+
+    elif classificationChoisie == "Neurones":
+        #Plus efficace sans effectuer d'ACP !
+        clf_mlp = models["Neurones"]
+        clf_mlp.fit(X_train, y_train)
+        
+        y_pred = clf_mlp.predict(X_test)
+
+    if classificationChoisie in ["Random Forest", "SVM", "Neurones"]:
+        print(f"---------- Résultat modèle {classificationChoisie} ----------")
+        score = accuracy_score(y_test, y_pred)
         print(score*100, ' %')
         
         # Afficher les détails par chiffre
         print("\nRapport détaillé :")
-        print(classification_report(y_test, y_rf))
+        print(classification_report(y_test, y_pred))
         """ precision   : quand le modèle prédit le bon caractère uniquement et à chaque fois que le caractère est là
             recall      : quand le modèle prédit correctement le caractère qu'il voit
             f1-score    : mélange des deux"""
 
         # (Optionnel) Matrice de confusion simplifiée
-        print("Matrice de confusion (Lignes=Vrai, Colonnes=Prédit) :")
-        print(confusion_matrix(y_test, y_rf))
-        
-    elif classificationChoisie == "SVM":
-        clf_svm = models["SVM"]
-        clf_svm.fit(X_train, y_train)
-
-        y_svm = clf_svm.predict(X_test)
-
-        score = accuracy_score(y_test, y_svm)
-        print("---------- Résultat modèle SVM ----------")
-        print(score*100, ' %')
-        
-        # Afficher les détails par chiffre
-        print("\nRapport détaillé :")
-        print(classification_report(y_test, y_svm))
-
-        # (Optionnel) Matrice de confusion simplifiée
         print("Matrice de confusion :")
-        print(confusion_matrix(y_test, y_svm))
-
-    elif classificationChoisie == "Neurones":
-        pass
+        print(confusion_matrix(y_test, y_pred))
 
     elif classificationChoisie == "caca": break
+
+    else:
+        # Définition de la grille à explorer
+        print("------- Test param -------")
+        param_grid = {
+            'hidden_layer_sizes': [(128,), (256,), (128, 64), (256, 128)],
+            'activation': ['relu', 'tanh'],
+            'learning_rate_init': [0.001, 0.01],
+            'solver' : ['adam', 'sgd', 'lbfgs']
+        }
+
+        print("Recherche des meilleurs paramètres pour le MLP (GridSearch)...")
+        mlp = MLPClassifier(max_iter=500, random_state=42)
+        clf = GridSearchCV(mlp, param_grid, cv=3, verbose=2, n_jobs=-1) # n_jobs=-1 utilise tous tes coeurs CPU
+
+        clf.fit(X_train, y_train)
+
+        print("Meilleurs paramètres trouvés :", clf.best_params_)
+        print("Meilleur score :", clf.best_score_)
