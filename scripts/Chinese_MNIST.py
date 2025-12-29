@@ -10,11 +10,10 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import VotingClassifier
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
 from sklearn.svm import SVC
 from sklearn.neural_network import MLPClassifier
-from sklearn.model_selection import GridSearchCV
-import seaborn as sns # Pour un joli affichage (optionnel)
 
 #%% Load dataset
 df= pd.read_csv("./data/chinese_mnist.csv", low_memory = False)
@@ -27,7 +26,7 @@ print('Chaque personne (suite_id) recopie 10 fois (sample_id) chaque nombre (cod
 print('suite_id differents:', np.unique(df.suite_id))
 print('nombres differents:', np.unique(df.value))
 
-#%% Matchin image names
+#%% Matching image names
 print('Pour chaque ligne du dataframe, il y a une image correspondante, dont le nom est : input_suite_id_sample_id_code')
 def file_path_col(row):    
     file_path = f"input_{row['suite_id']}_{row['sample_id']}_{row['code']}.jpg" 
@@ -40,7 +39,7 @@ df.head()
 
 #%% Extract subset of data
 start = 1
-end = 31
+end = 101
 print('On ne prend que les ', end-start, ' premieres personnes')
 
 # Make training set
@@ -77,29 +76,35 @@ Une fois que tout sera correct, on repassera aux 15000 images"""
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-scaler = StandardScaler()
-X_train = scaler.fit_transform(X_train)
-X_test = scaler.transform(X_test)
-
 while (True):
-    acp = input("Activer l'ACP au préalable ? : (y/n)")
-    if acp == 'y':
-        pca = PCA(n_components=0.95, random_state=42)
-        X_train = pca.fit_transform(X_train)
-        X_test = pca.transform(X_test)
-        break
-    elif acp == "n":
-        break
+    scaling = input("Activer le scaling des données au préalable ? : (y/n)")
+    if scaling == 'y':
+        scaler = StandardScaler()
+        X_train = scaler.fit_transform(X_train)
+        X_test = scaler.transform(X_test)
+
+        acp = input("Activer l'ACP au préalable ? : (y/n)")
+        if acp == 'y':
+            pca = PCA(n_components=0.95, random_state=42)
+            X_train = pca.fit_transform(X_train)
+            X_test = pca.transform(X_test)
+            break
     
+        elif acp == 'n':
+            break
+
+    elif scaling == 'n':
+        break
+
 models = {
     "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
-    "SVM": SVC(kernel='rbf', C=10, gamma='scale', random_state=42), # C=10 marche souvent mieux pour MNIST
-    "Neurones": MLPClassifier(hidden_layer_sizes=(256, 128), max_iter=500, random_state=42)
+    "SVM": SVC(kernel='rbf', C=10, gamma='scale', probability=True, random_state=42), # C=10 marche souvent mieux pour MNIST
+    "Neurones": MLPClassifier(activation='relu', hidden_layer_sizes=(256, 128), max_iter=800, random_state=42)
 }
 
 while(True):
     classificationChoisie = input("Entrer le nom du modèle de classification ! : \n" \
-                                " (Random Forest, SVM, Neurones, caca pour quitter)\n")
+                                " (Random Forest, SVM, Neurones, Bonus ou caca pour quitter)\n")
     if classificationChoisie == "Random Forest":
         clf_rf = models["Random Forest"]
         clf_rf.fit(X_train, y_train)
@@ -120,7 +125,13 @@ while(True):
         
         y_pred = clf_mlp.predict(X_test)
 
-    if classificationChoisie in ["Random Forest", "SVM", "Neurones"]:
+    elif classificationChoisie == "Bonus":
+        clf_all = VotingClassifier([("rf", models["Random Forest"]), ("svm", models["SVM"]), ("mlp", models["Neurones"])], voting='soft')
+        clf_all.fit(X_train, y_train)
+
+        y_pred = clf_all.predict(X_test)
+
+    if classificationChoisie in ["Random Forest", "SVM", "Neurones", "Bonus"]:
         print(f"---------- Résultat modèle {classificationChoisie} ----------")
         score = accuracy_score(y_test, y_pred)
         print(score*100, ' %')
@@ -135,24 +146,6 @@ while(True):
         # (Optionnel) Matrice de confusion simplifiée
         print("Matrice de confusion :")
         print(confusion_matrix(y_test, y_pred))
-
+        
     elif classificationChoisie == "caca": break
-
-    else:
-        # Définition de la grille à explorer
-        print("------- Test param -------")
-        param_grid = {
-            'hidden_layer_sizes': [(128,), (256,), (128, 64), (256, 128)],
-            'activation': ['relu', 'tanh'],
-            'learning_rate_init': [0.001, 0.01],
-            'solver' : ['adam', 'sgd', 'lbfgs']
-        }
-
-        print("Recherche des meilleurs paramètres pour le MLP (GridSearch)...")
-        mlp = MLPClassifier(max_iter=500, random_state=42)
-        clf = GridSearchCV(mlp, param_grid, cv=3, verbose=2, n_jobs=-1) # n_jobs=-1 utilise tous tes coeurs CPU
-
-        clf.fit(X_train, y_train)
-
-        print("Meilleurs paramètres trouvés :", clf.best_params_)
-        print("Meilleur score :", clf.best_score_)
+        
