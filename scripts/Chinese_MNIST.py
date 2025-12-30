@@ -6,7 +6,7 @@ import skimage.io
 import skimage.transform
 import numpy as np
 from PIL import Image
-from sklearn.decomposition import PCA
+from sklearn.decomposition import PCA, KernelPCA
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
@@ -39,7 +39,7 @@ df.head()
 
 #%% Extract subset of data
 start = 1
-end = 101
+end = 11
 print('On ne prend que les ', end-start, ' premieres personnes')
 
 # Make training set
@@ -83,13 +83,19 @@ while (True):
         X_train = scaler.fit_transform(X_train)
         X_test = scaler.transform(X_test)
 
-        acp = input("Activer l'ACP au préalable ? : (y/n)")
-        if acp == 'y':
+        acp = input("Activer l'ACP au préalable ? : (l/nl/n)")
+        if acp == 'l':
             pca = PCA(n_components=0.95, random_state=42)
             X_train = pca.fit_transform(X_train)
             X_test = pca.transform(X_test)
             break
-    
+        
+        elif acp == 'nl':
+            kpca = KernelPCA(n_components=45, kernel='rbf', gamma=0.0001, random_state=42, n_jobs=-1)
+            X_train = kpca.fit_transform(X_train)
+            X_test = kpca.transform(X_test)
+            break
+        
         elif acp == 'n':
             break
 
@@ -104,7 +110,7 @@ models = {
 
 while(True):
     classificationChoisie = input("Entrer le nom du modèle de classification ! : \n" \
-                                " (Random Forest, SVM, Neurones, Bonus ou caca pour quitter)\n")
+                                " (Random Forest, SVM, Neurones, Bonus ou quit pour quitter)\n")
     if classificationChoisie == "Random Forest":
         clf_rf = models["Random Forest"]
         clf_rf.fit(X_train, y_train)
@@ -147,5 +153,5 @@ while(True):
         print("Matrice de confusion :")
         print(confusion_matrix(y_test, y_pred))
         
-    elif classificationChoisie == "caca": break
+    elif classificationChoisie == "quit": break
         
