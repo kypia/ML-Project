@@ -6,7 +6,7 @@ Neurones        - 52,33%
 ## Avec kPCA
 Random Forest   - 60,67% (45 composantes)
 SVM             - 62,33% (45 composantes)
-Neurones        - 67,67% (45 composantes)
+Neurones        - 69,33% (53 composantes)
 ## Sans ACP
 Random Forest   - 51%
 SVM             - 57,33%

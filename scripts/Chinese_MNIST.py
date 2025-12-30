@@ -39,7 +39,7 @@ df.head()
 
 #%% Extract subset of data
 start = 1
-end = 11
+end = 51
 print('On ne prend que les ', end-start, ' premieres personnes')
 
 # Make training set
