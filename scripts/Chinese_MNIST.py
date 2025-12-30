@@ -92,7 +92,7 @@ while (True):
         
         elif acp == 'nl':
             # Veuillez changer le nombre de composantes (n_components) en fonction du modèle !
-            # Une vision détaillée est fournie dans le fichier resultats.txt
+            # Une vision détaillée est fournie dans le fichier resultats.txt ou README
             kpca = KernelPCA(n_components=55, kernel='rbf', gamma=0.0001, random_state=42, n_jobs=-1)
             X_train = kpca.fit_transform(X_train)
             X_test = kpca.transform(X_test)
