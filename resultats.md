@@ -33,6 +33,7 @@ Neurones        - 72,27%
 Random Forest   - 74,27% (45 composantes)
 SVM             - 81,97% (45 composantes)
 Neurones        - 84,53% (55 composantes)
+Voting          - 85,07% (Random Forest + SVM + Neurones / weights=[1, 1.75, 2])
 ## Sans ACP
 Random Forest   - 61,63%
 SVM             - 79,13%

@@ -21,13 +21,13 @@ Ce projet utilise un environnement Conda pour garantir la reproductibilité.
     ```
     *Si vous utilisez Spyder*, il doit être lancé depuis cet environnement.
 
-**NB** : Utilisez cet environnement pour tout ce qui touche au cours, projets et TP de **DataScience** (Analyse de données, Machine Learning et Signal Processing). Il est là pour ça et cooked aux petits oignons.
+**NB** : Utilisez cet environnement pour tout ce qui touche aux cours, projets et TP de **DataScience** (Analyse de données, Machine Learning et Signal Processing). Il est là pour ça et cooked aux petits oignons.
 
 ---
 
 ## 💾 Accès aux Données (Chinese MNIST)
 
-Les données brutes ne sont pas **stockées** dans ce dépôt en raison de leur taille.
+Les données brutes ne sont **pas stockées** dans ce dépôt en raison de leur taille.
 Veuillez les télécharger à partir du lien OneDrive suivant et les placer dans le dossier local `data/`.
 
 1.  **Lien OneDrive :** [Télécharger les données JPG Chinese MNIST (61 Mo)](<https://alumniumonsac-my.sharepoint.com/:u:/r/personal/242219_umons_ac_be/Documents/images.zip?csf=1&web=1&e=WlcJoT>)
@@ -46,3 +46,31 @@ Le code Python du projet attend ces fichiers à cet emplacement pour pouvoir s'e
 * `scripts/`: Scripts Python donnés par le prof + certainement d'autres au fur et à mesure.
 * `notebooks/`: Notebooks Jupyter pour l'analyse exploratoire et les tests rapides.
 * `environment.yml`: Recette de l'environnement Conda.
+
+---
+
+## 💡 Guide d'utilisation
+
+Avant de lancer le code, certains paramètres doivent être ajustés pour obtenir les meilleures
+performances en fonction du modèle.
+
+### Paramètres optimaux
+
+- Random Forest : Régler n_components = 45 au niveau de l'ACP à noyau (uniquement si utilisée).
+
+- SVM : Régler n_components = 45 au niveau de l'ACP à noyau (uniquement si utilisée).
+
+- Neurones : Régler n_components = 55 au niveau de l'ACP à noyau (uniquement si utilisée).
+
+- Voting : Régler n_components = 55 au niveau de l'ACP à noyau (uniquement si utilisée).
+
+### Déroulement du programme
+
+Suivre les indications renseignées dans le terminal :
+
+- Choisir de centrer-réduire les données (yes/no) : yes -> ACP, no -> ~~ACP~~.
+- Choisir méthode d'ACP (linéaire/non-linéaire/aucune).
+- Choisir le modèle (Random Forest/SVM/Réseau de neurones/Voting classifier).
+- Un rapport détaillé des résultats sera affiché avec la matrice de confusion correspondante.
+
+Une fois le preprocessing effectué (Scaling et ACP), la boucle ne permet pas de revenir sur la décision. Il faut alors quitter le processus pour choisr une autre méthode de preprocessing.

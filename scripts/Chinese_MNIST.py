@@ -39,7 +39,7 @@ df.head()
 
 #%% Extract subset of data
 start = 1
-end = 51
+end = 101
 print('On ne prend que les ', end-start, ' premieres personnes')
 
 # Make training set
@@ -91,7 +91,9 @@ while (True):
             break
         
         elif acp == 'nl':
-            kpca = KernelPCA(n_components=45, kernel='rbf', gamma=0.0001, random_state=42, n_jobs=-1)
+            # Veuillez changer le nombre de composantes (n_components) en fonction du modèle !
+            # Une vision détaillée est fournie dans le fichier resultats.txt
+            kpca = KernelPCA(n_components=55, kernel='rbf', gamma=0.0001, random_state=42, n_jobs=-1)
             X_train = kpca.fit_transform(X_train)
             X_test = kpca.transform(X_test)
             break
@@ -132,7 +134,7 @@ while(True):
         y_pred = clf_mlp.predict(X_test)
 
     elif classificationChoisie == "Bonus":
-        clf_all = VotingClassifier([("rf", models["Random Forest"]), ("svm", models["SVM"]), ("mlp", models["Neurones"])], voting='soft')
+        clf_all = VotingClassifier([("Random Forest", models["Random Forest"]), ("svm", models["SVM"]), ("mlp", models["Neurones"])], voting='soft', weights=[1, 1.75, 2])
         clf_all.fit(X_train, y_train)
 
         y_pred = clf_all.predict(X_test)
