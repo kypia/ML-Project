@@ -15,6 +15,7 @@ from sklearn.metrics import classification_report, confusion_matrix, accuracy_sc
 from sklearn.svm import SVC
 from sklearn.neural_network import MLPClassifier
 
+
 #%% Load dataset
 df= pd.read_csv("./data/chinese_mnist.csv", low_memory = False)
 print(df.head())
@@ -134,7 +135,7 @@ while(True):
         y_pred = clf_mlp.predict(X_test)
 
     elif classificationChoisie == "Bonus":
-        clf_all = VotingClassifier([("Random Forest", models["Random Forest"]), ("svm", models["SVM"]), ("mlp", models["Neurones"])], voting='soft', weights=[1, 1.75, 2])
+        clf_all = VotingClassifier([("Random Forest", models["Random Forest"]), ("svm", models["SVM"]), ("mlp", models["Neurones"])], voting='soft', weights=[0.5, 2.5, 1.5])
         clf_all.fit(X_train, y_train)
 
         y_pred = clf_all.predict(X_test)
